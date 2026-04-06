@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let x = 10;
+      if (true) {
+        // var x = 20;
+        // var x = 30; 실행 가능.
+        let x = 5;
+        const y = 10;
+        console.log(x);
+      }
+      console.log(x);
+      //   console.log(y); 하위 block scope에만 const y가 존재 > 실행 불가능.
+    </script>
+  </body>
+</html>

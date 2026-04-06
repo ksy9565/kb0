@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- View -->
+    <div id="app">
+      x: <input type="number" v-model="x" />
+      <hr />
+      y: <input type="number" v-model="y" />
+      <hr />
+      합계: {{sum}}
+    </div>
+
+    <!-- ViewModel -->
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      const app = Vue.createApp({
+        name: 'App',
+        data() {
+          return {
+            x: 10,
+            y: 20,
+            sum: 30,
+          };
+        },
+        computed: {},
+        methods: {},
+        watch: {
+          x(current, old) {
+            console.log('x의 감지');
+            this.sum = current + this.y;
+          },
+          y(c, o) {
+            console.log('y의 감지');
+            this.sum = c + this.x;
+          },
+        },
+      });
+
+      let vm = app.mount('#app');
+    </script>
+  </body>
+</html>

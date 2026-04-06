@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      /* 바깥 영역 스타일 */
+      #outer {
+        width: 300px;
+        height: 200px;
+        background-color: lightgreen;
+        padding: 20px;
+      }
+
+      /* 안쪽 영역 스타일 */
+      #inner {
+        width: 120px;
+        height: 100px;
+        background-color: pink;
+        line-height: 100px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="outer" @click="outerClick">
+        Outer
+        <div id="inner" @click.stop="innerClick">Inner</div>
+      </div>
+      <p>{{log}}</p>
+    </div>
+
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      Vue.createApp({
+        data() {
+          return { log: '' };
+        },
+        methods: {
+          outerClick(e) {
+            this.log += 'o';
+          },
+          innerClick(e) {
+            this.log += 'i';
+            // e.stopPropagation(); :@click.stop을 쓰거나 e.stopPropagtion();
+          },
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>

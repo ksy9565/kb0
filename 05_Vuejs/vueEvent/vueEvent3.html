@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 핸들러 종료 전까지 실행 X -->
+      <a href="https://naver.com" @click="checkMove">네이버로 이동</a>
+      <p>{{message}}</p>
+    </div>
+
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      Vue.createApp({
+        data() {
+          return { message: '' };
+        },
+        methods: {
+          checkMove(e) {
+            const result = confirm('정말로 이동?');
+            if (!result) {
+              e.preventDefault();
+              this.message = '이동을 취소합니다.';
+            } else {
+              this.message = '페이지 이동';
+            }
+          },
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>

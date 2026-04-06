@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <p :style="{color:textColor, fontSize:fontSize+'px'}">{{message}}</p>
+      <button @click="fontSize+=1">글자 크게</button>
+      <button @click="fontSize-=1">글자 작게</button>
+      <button @click="changeColor">색깔 변경</button>
+      <button @click="changeMessage">인사 변경</button>
+    </div>
+
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      Vue.createApp({
+        data() {
+          return {
+            textColor: 'navy',
+            fontSize: 18,
+            message: '안녕하세요',
+          };
+        },
+        methods: {
+          changeColor() {
+            this.textColor = this.textColor === 'navy' ? 'crimson' : 'navy';
+          },
+          changeMessage() {
+            this.message =
+              this.message === '안녕하세요' ? '안녕히가세요' : '안녕하세요';
+          },
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <!-- 하위 -> 상위 (emit) -->
+  <body>
+    <div id="app">
+      <child-component v-on:show-logs="printText"></child-component>
+    </div>
+
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      const app = Vue.createApp({
+        name: 'App',
+        data() {
+          return { message: '메롱' };
+        },
+        methods: {
+          printText(...args) {
+            console.log(args[0]);
+          },
+        },
+      });
+
+      app.component('child-component', {
+        data() {
+          return {};
+        },
+        methods: {
+          showLog() {
+            console.log(this);
+            this.$emit('show-logs', 100);
+          },
+        },
+        template: '<button v-on:click="showLog">Click</button>',
+      });
+
+      let vm = app.mount('#app');
+    </script>
+  </body>
+</html>

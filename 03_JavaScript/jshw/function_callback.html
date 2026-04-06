@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function call(callback, time) {
+        for (let i = 0; i < time; i++) {
+          callback();
+        }
+      }
+
+      function fun() {
+        alert('함수 호출');
+      }
+
+      call(fun, 10);
+    </script>
+  </body>
+</html>

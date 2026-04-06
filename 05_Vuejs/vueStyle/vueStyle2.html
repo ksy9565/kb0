@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <div :style="cardStyle">현재 테마가 적용된 카드입니다.</div>
+      <br />
+
+      <button @click="changeToDark">다크테마</button>
+      <button @click="changeToLight">라이트테마</button>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+      Vue.createApp({
+        data() {
+          return {
+            cardStyle: {
+              width: '300px',
+              padding: '20px',
+              border: '1px solid #123',
+              borderRadius: '10px',
+              backgroundColor: '#ffffff',
+              color: '#000000',
+            }, //card style
+          };
+        },
+        methods: {
+          changeToDark() {
+            this.cardStyle.backgroundColor = '#000000';
+            this.cardStyle.color = '#ffffff';
+          },
+          changeToLight() {
+            this.cardStyle.backgroundColor = '#ffffff';
+            this.cardStyle.color = '#000000';
+          },
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>

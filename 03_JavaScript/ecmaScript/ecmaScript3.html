@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //   const [x, y] = [10, 20, 30];
+      //   console.log(x, y); //10 20
+
+      //   const person = {
+      //     name: 'sam',
+      //     data: function () {
+      //       alert('test');
+      //     },
+      //     age: 22,
+      //   };
+      //   console.log(person.name);
+      //   console.log(person.data()); //alert 'test', undefined
+      //   //   person.data();
+
+      //   const { name, data, age } = person;
+      //   console.log(name, age);
+      //   console.log(data()); //alert 'test', undefined
+
+      //   let arr1 = [1, 2, 3];
+      //   let arr2 = [...arr1, 4, 5]; // 전개 연산자(spread operator)
+      //   console.log(arr1, arr2); // [1,2,3] [1,2,3,4,5]
+
+      // Rest 연산자
+      const sumAll = (...numbers) => numbers.reduce((a, b) => a + b, 0);
+      // reduce((누적값, 현재값)=연산, 초기값);
+      console.log(sumAll(1, 2, 3, 4)); // 10
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- View -->
+    <div id="app">
+      <!-- v-model: 양방향 -->
+      잔고: <input type="number" v-model="balance" />
+      <hr />
+      <input type="checkbox" v-model="vip" />
+      회원등급:
+      <span v-if="vip === true">VIP</span>
+      <span v-else-if="balance >= 1_000_000">Gold</span>
+      <span v-else-if="balance >= 500_000">Silver</span>
+      <span v-else-if="balance >= 200_000">Bronze</span>
+      <span v-else>Basic</span>
+    </div>
+
+    <!-- ViewModel -->
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      const app = Vue.createApp({
+        name: 'App',
+        data() {
+          return {
+            balance: 0,
+            vip: false,
+          };
+        },
+      });
+
+      let vm = app.mount('#app');
+    </script>
+  </body>
+</html>

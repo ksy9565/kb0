@@ -1,0 +1,37 @@
+.tree {
+  position: absolute;
+}
+
+.merry {
+  position: relative;
+  display: inline-block;
+}
+
+.merry > h2 {
+  background-color: yellow;
+  position: absolute;
+}
+
+#E {
+  left: 195px;
+}
+
+#M {
+  left: 130px;
+  top: 100px;
+}
+
+#R {
+  left: 200px;
+  top: 230px;
+}
+
+#R2 {
+  left: 290px;
+  top: 270px;
+}
+
+#Y {
+  left: 80px;
+  top: 300px;
+}

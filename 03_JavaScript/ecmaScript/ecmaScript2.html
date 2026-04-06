@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function greet(name = '김수민') {
+        return `Hello, ${name}!`;
+      }
+      console.log(greet());
+      console.log(sum(10, 20, 30, 40, 50));
+
+      function sum(a = 0, ...n) {
+        console.log(typeof n);
+        console.log(n);
+        let s = a;
+        for (let i of n) {
+          s += i;
+        }
+        return s;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      ul {
+        background: lightgray; /* 리스트의 배경색을 연한 회색으로 설정 */
+        margin: 15px; /* 리스트 전체에 15px 외부 여백(margin) 추가 */
+        border-style: dotted; /* 리스트의 테두리를 점선(dotted)으로 설정 */
+        border-width: medium; /* 테두리 두께를 중간 크기로 설정 */
+        border-color: black; /* 테두리 색상을 검정으로 설정 */
+        padding: 3px; /* 리스트의 내부 여백(padding)을 3px로 설정 */
+      }
+      li {
+        width: fit-content;
+        display: inline-block;
+        color: tomato; /* 리스트 항목의 글자 색상을 토마토색으로 설정 */
+        background: skyblue; /* 리스트 항목의 배경색을 하늘색으로 설정 */
+        border-style: solid; /* 리스트 항목의 테두리를 실선(solid)으로 설정 */
+        margin: 15px; /* 리스트 항목의 외부 여백(margin)을 15px로 설정 */
+        padding: 15px; /* 리스트 항목의 내부 여백(padding)을 15px로 설정 */
+        list-style: none; /* 리스트 항목 앞의 기본 스타일(점, 숫자 등)을 제거 */
+      }
+      li.withborder {
+        margin-top: 30px; /* 위쪽 외부 여백(margin)을 30px로 설정 */
+        margin-right: 25px; /* 오른쪽 외부 여백(margin)을 25px로 설정 */
+        margin-bottom: 15px; /* 아래쪽 외부 여백(margin)을 15px로 설정 */
+        margin-left: 25px; /* 왼쪽 외부 여백(margin)을 25px로 설정 */
+        border-style: dashed; /* 테두리를 대시(dashed) 형태로 설정 */
+        border-width: thick; /* 테두리 두께를 두껍게(thick) 설정 */
+        border-color: maroon; /* 테두리 색상을 밤색(maroon)으로 설정 */
+      }
+    </style>
+  </head>
+  <body>
+    <ul>
+      <li>첫번째 리스트입니다.</li>
+      <li class="withborder">두번째 리스트입니다.</li>
+      <li class="n1">세번째 리스트입니다</li>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      th {
+        background-color: beige;
+        padding: 30px;
+        border-radius: 15% 15% 0 0;
+        border-color: skyblue;
+        border: 2px;
+      }
+      td {
+        background-color: aqua;
+        padding: 30px;
+        border: 2px;
+        border-color: skyblue;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <table>
+        <thead>
+          <tr>
+            <th>순번</th>
+            <th>학번</th>
+            <th>이름</th>
+            <th>학과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- *** 반복문 ***-->
+          <tr v-for="(std, idx) in student" :key="std.no">
+            <td>{{idx+1}}</td>
+            <td>{{std.no}}</td>
+            <td>{{std.name}}</td>
+            <td>{{std.dept}}</td>
+          </tr>
+          <!-- *** 반복문 ***-->
+        </tbody>
+      </table>
+    </div>
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      const app = Vue.createApp({
+        name: 'App',
+        data() {
+          return {
+            student: [
+              {
+                no: '01',
+                name: '김민서',
+                dept: '컴퓨터공',
+              },
+              {
+                no: '02',
+                name: '김수민',
+                dept: 'AI융합',
+              },
+              {
+                no: '03',
+                name: '한승연',
+                dept: '컴퓨터공',
+              },
+            ],
+          };
+        },
+      });
+
+      app.mount('#app');
+    </script>
+  </body>
+</html>

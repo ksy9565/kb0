@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .box-static {
+        position: static;
+        background: lightblue;
+        padding: 10px;
+      }
+
+      .box-relative {
+        position: relative;
+        top: 20px;
+        left: 30px;
+        padding: 10px;
+        background: lightgrey;
+      }
+
+      .container {
+        position: relative;
+        width: 300px;
+        height: 150px;
+        background: lightpink;
+        margin-top: 20px;
+        border-style: dashed;
+      }
+
+      .box-absolute {
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        background-color: hotpink;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- position: static 요소 -->
+    <div class="box-static">나는 static (기본값) 요소입니다.</div>
+
+    <!-- position: relative 요소 -->
+    <div class="box-relative">나는 relative (상대 위치) 요소입니다.</div>
+
+    <!-- 부모 컨테이너 요소 (relative) -->
+    <div class="container">
+      부모 요소 (relative)
+      <!-- position: absolute 요소 -->
+      <div class="box-absolute">나는 absolute (절대 위치) 요소입니다.</div>
+    </div>
+  </body>
+</html>

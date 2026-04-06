@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <div>
+        <global-a v-bind:my-string="message"></global-a>
+        <global-b v-on:event-b="rootMyFunc"></global-b>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      let app = Vue.createApp({
+        name: 'App',
+        data() {
+          return {
+            message: '',
+          };
+        },
+        methods: {
+          rootMyFunc(data) {
+            console.log('root로 전달된 데이터', data);
+            this.message = data;
+          },
+        },
+      });
+      app.component('global-a', {
+        template: `
+                <div>
+                    <local-c></local-c>
+                    <local-d v-bind:my-data="myString"></local-d>
+                </div>`,
+        props: {
+          myString: String,
+        },
+        components: {
+          'local-c': {
+            template: '<div>Local Component C</div>',
+          },
+          'local-d': {
+            template: `
+                        <div>
+                            <div>Local Component D</div>
+                            <div>전달된 데이터: {{myData}}</div>
+                        </div>
+                            `,
+            props: {
+              myData: String,
+            },
+          },
+        },
+      });
+
+      app.component('global-b', {
+        template: '<local-f v-on:event-f="myFunc"></local-f>',
+        methods: {
+          myFunc(data) {
+            console.log('입력된 값', data);
+            this.$emit('event-b', data);
+          },
+        },
+        components: {
+          'local-f': {
+            template: `
+                        <div>
+                            <input type="text" id="inputText">
+                            <button v-on:click="btnClick">클릭</button>
+                        </div>
+                        `,
+            methods: {
+              btnClick() {
+                this.$emit(
+                  'event-f',
+                  document.getElementById('inputText').value,
+                );
+              },
+            },
+          },
+        },
+      });
+      let vm = app.mount('#app');
+    </script>
+  </body>
+</html>
